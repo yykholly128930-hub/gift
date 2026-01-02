@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>生日互动小故事</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Arial", sans-serif;
+  background: #0b1d17;
+  color: #e9f5ec;
+  text-align: center;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.active { display: block; }
+
+h1 { margin-bottom: 10px; }
+
+button {
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: none;
+  background: #52b788;
+  color: #081c15;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.boxes {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.box {
+  width: 70px;
+  height: 70px;
+  background: #d8f3dc;
+  border-radius: 14px;
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.big {
+  font-size: 42px;
+  font-weight: bold;
+}
+
+.purple {
+  color: #b983ff;
+}
+
+.letter {
+  background: #fff;
+  color: #000;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.fade {
+  animation: fade 1.5s forwards;
+}
+
+@keyframes fade {
+  to { opacity: 0; }
+}
+
+.black {
+  background: #000;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 第一屏 -->
+<div class="screen active" id="s1">
+  <h1>生日盲盒 🎁</h1>
+  <p>快乐点数：<span id="money">1000</span></p>
+
+  <div class="boxes">
+    <div class="box">🎁</div>
+    <div class="box">🎁</div>
+    <div class="box">🎁</div>
+    <div class="box">🎁</div>
+    <div class="box">🎁</div>
+  </div>
+
+  <button onclick="draw()">抽一次（300 点）</button>
+  <p id="msg"></p>
+</div>
+
+<!-- 第二屏 -->
+<div class="screen" id="s2">
+  <h1>🎂</h1>
+  <p><strong>Shuang～一起过生日吧～！</strong></p>
+
+  <p style="font-size:80px;">🦋</p>
+  <p>（蝴蝶忍 · 紫色蛋糕）</p>
+
+  <button onclick="showLetter()">打开信封 ✉️</button>
+</div>
+
+<!-- 信件 -->
+<div class="screen" id="s3">
+  <div class="letter" id="letter">
+    <p>亲爱的吴老师，祝您生日快乐！</p>
+    <p>
+      请放心，在制作这个网页的过程中我学到了好多好多，  
+      而且真的不费时间，是一次很迅速也很开心的完成。  
+      （感谢 ChatGPT）
+    </p>
+    <p>我会好好学习的！</p>
+
+    <p class="big purple">HAPPY BIRTHDAY</p>
+  </div>
+
+  <button onclick="fly()">🦋</button>
+</div>
+
+<!-- 黑屏 -->
+<div class="screen black" id="s4">
+  <p>可以许愿啦 ✨</p>
+  <button onclick="playMusic()">点亮蜡烛</button>
+  <audio id="music" src="https://upload.wikimedia.org/wikipedia/commons/4/45/Happy_Birthday_to_You_%28instrumental%29.ogg"></audio>
+</div>
+
+<!-- 结尾 -->
+<div class="screen" id="s5">
+  <p class="big">新的一年</p>
+  <p class="big">愿望一定会实现的 ✨</p>
+</div>
+
+<script>
+let money = 1000;
+let count = 0;
+
+function draw() {
+  if (money < 300) return;
+  money -= 300;
+  count++;
+  document.getElementById("money").innerText = money;
+
+  if (count === 1) {
+    document.getElementById("msg").innerText =
+      "看！这就是一直赌的后果！\n但是没关系，还好我们还有钱\n再抽一次吧";
+  } else {
+    switchScreen("s1","s2");
+  }
+}
+
+function showLetter() {
+  switchScreen("s2","s3");
+}
+
+function fly() {
+  document.getElementById("letter").classList.add("fade");
+  setTimeout(()=>switchScreen("s3","s4"),1500);
+}
+
+function playMusic() {
+  document.getElementById("music").play();
+  setTimeout(()=>switchScreen("s4","s5"),6000);
+}
+
+function switchScreen(a,b){
+  document.getElementById(a).classList.remove("active");
+  document.getElementById(b).classList.add("active");
+}
+</script>
+
+</body>
+</html>
